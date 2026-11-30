@@ -33,8 +33,7 @@ playwright-report/
 test-results/
 
 # Локальные данные и дампы
-pgdata/
-postgres-data/
+mysql-data/
 *.sqlite
 *.sqlite3
 *.db
