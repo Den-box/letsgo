@@ -1,0 +1,57 @@
+openapi: 3.1.0
+info:
+  title: Let's Go — технический API эпика 0
+  version: 0.0.0
+  description: Только liveness и readiness; продуктовые операции не входят в каркас.
+paths:
+  /api/v1/health/live:
+    get:
+      operationId: healthLive
+      summary: Проверка работоспособности HTTP-процесса
+      responses:
+        '200':
+          description: Процесс обрабатывает HTTP-запросы; доступность БД не утверждается.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HealthResponse'
+  /api/v1/health/ready:
+    get:
+      operationId: healthReady
+      summary: Проверка доступности MySQL и ожидаемой Alembic-ревизии
+      responses:
+        '200':
+          description: БД доступна и применена ожидаемая ревизия.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HealthResponse'
+        '503':
+          description: Техническая неготовность без раскрытия внутренних сведений.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+components:
+  schemas:
+    HealthResponse:
+      type: object
+      additionalProperties: false
+      required:
+        - status
+      properties:
+        status:
+          type: string
+          enum:
+            - ok
+    ErrorResponse:
+      type: object
+      additionalProperties: false
+      required:
+        - code
+      properties:
+        code:
+          type: string
+          enum:
+            - DATABASE_UNAVAILABLE
+            - MIGRATION_NOT_HEAD

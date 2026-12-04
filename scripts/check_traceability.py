@@ -10,7 +10,8 @@ ROOT = Path(__file__).resolve().parent.parent
 
 def ids(text, kind):
     found = set()
-    for start, end in re.findall(rf"{re.escape(kind)}-(\d+)(?:–{re.escape(kind)}-(\d+))?", text):
+    pattern = rf"(?<![0-9A-Za-zА-Яа-яЁё_-]){re.escape(kind)}-(\d+)(?:–{re.escape(kind)}-(\d+))?"
+    for start, end in re.findall(pattern, text):
         first, last = int(start), int(end) if end else int(start)
         if last < first:
             raise ValueError(f"Неверный диапазон {kind}-{start}–{kind}-{last}")
